@@ -1,0 +1,21 @@
+# Example policy. IDs and networks are fictional; replace them with yours.
+
+# Decoy identities: real objects with ZERO permissions. Any use is suspicious.
+decoys = ["decoy-backup-sp"]
+
+# Never contained automatically. The engine asks a human instead.
+protected = ["break-glass-admin"]
+
+# Networks you operate. Shared egress lives here, so a decoy hit from one of
+# these asks a human instead of containing everyone behind the same address.
+trusted_networks = ["10.0.0.0/8", "198.51.100.0/24"]
+
+[detection]
+sweep_distinct_secrets = 5      # distinct secrets read by one identity...
+sweep_window_seconds = 60       # ...inside this window
+failure_count = 6               # failed calls by one identity...
+failure_window_seconds = 60     # ...inside this window
+correlation_window_seconds = 900
+
+[safety]
+max_containments_per_hour = 3   # circuit breaker: beyond this, ask a human

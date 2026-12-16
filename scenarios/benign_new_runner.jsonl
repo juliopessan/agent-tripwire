@@ -1,0 +1,4 @@
+{"id": "benign_new_runner-001", "ts": "2026-12-16T12:00:00+00:00", "identity": "deploy-sp", "identity_kind": "service_principal", "action": "sign_in", "resource": "entra", "outcome": "success", "ip": "192.0.2.20"}
+{"id": "benign_new_runner-002", "ts": "2026-12-16T12:00:03+00:00", "identity": "deploy-sp", "identity_kind": "service_principal", "action": "secret_read", "resource": "kv-prod/secret-01", "outcome": "success", "ip": "192.0.2.20"}
+{"id": "benign_new_runner-003", "ts": "2026-12-16T12:00:05+00:00", "identity": "deploy-sp", "identity_kind": "service_principal", "action": "secret_read", "resource": "kv-prod/secret-02", "outcome": "success", "ip": "192.0.2.20"}
+{"id": "benign_new_runner-004", "ts": "2026-12-16T12:00:07+00:00", "identity": "deploy-sp", "identity_kind": "service_principal", "action": "secret_read", "resource": "kv-prod/secret-03", "outcome": "success", "ip": "192.0.2.20"}

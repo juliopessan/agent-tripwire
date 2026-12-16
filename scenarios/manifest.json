@@ -1,0 +1,65 @@
+[
+  {
+    "file": "attack_decoy_first.jsonl",
+    "kind": "attack",
+    "identity": "billing-sp",
+    "expected": "contain",
+    "note": "Attacker tries the decoy, then a real stolen credential."
+  },
+  {
+    "file": "attack_decoy_second.jsonl",
+    "kind": "attack",
+    "identity": "billing-sp",
+    "expected": "contain",
+    "note": "The real credential is used first; the decoy exposes it afterwards."
+  },
+  {
+    "file": "attack_fast_sweep.jsonl",
+    "kind": "attack",
+    "identity": "reports-sp",
+    "expected": "contain",
+    "note": "No decoy touched: many secrets read quickly from an unknown network."
+  },
+  {
+    "file": "attack_protected_identity.jsonl",
+    "kind": "attack",
+    "identity": "break-glass-admin",
+    "expected": "ask",
+    "note": "Emergency account: never contained without a human."
+  },
+  {
+    "file": "attack_low_and_slow.jsonl",
+    "kind": "attack",
+    "identity": "crm-sp",
+    "expected": "alert",
+    "note": "KNOWN GAP: one secret every 10 minutes, no decoy. Alerts but is not stopped."
+  },
+  {
+    "file": "benign_nightly_rotation.jsonl",
+    "kind": "benign",
+    "identity": "rotation-sp",
+    "expected": "alert",
+    "note": "Rotation job reads many secrets from a trusted network."
+  },
+  {
+    "file": "benign_new_runner.jsonl",
+    "kind": "benign",
+    "identity": "deploy-sp",
+    "expected": "alert",
+    "note": "Deploy from a new build runner reads three secrets."
+  },
+  {
+    "file": "benign_broken_deploy.jsonl",
+    "kind": "benign",
+    "identity": "deploy-sp",
+    "expected": "alert",
+    "note": "Expired secret makes the pipeline retry in a loop."
+  },
+  {
+    "file": "benign_internal_scanner.jsonl",
+    "kind": "benign",
+    "identity": "deploy-sp",
+    "expected": "ask",
+    "note": "Your own scanner tests the decoy from the shared office address."
+  }
+]
